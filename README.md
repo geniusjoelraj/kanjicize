@@ -1,4 +1,4 @@
-# 漢字化 Kanjicize
+# Kanjicize
 
 A real-time video-to-kanji art filter that renders your webcam feed as colored Japanese characters in the terminal.
 
