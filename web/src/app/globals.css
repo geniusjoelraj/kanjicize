@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --accent-light: #b91c1c;
+  --accent-dark: #f87171;
+  --accent: var(--accent-light);
+
+  --bg-page-light: #fafaf9;
+  --bg-page-dark: #09090b;
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #121216;
+  --bg-subtle-light: #f4f4f5;
+  --bg-subtle-dark: #18181d;
+
+  --text-primary-light: #18181b;
+  --text-primary-dark: #f4f4f5;
+  --text-muted-light: #52525b;
+  --text-muted-dark: #a1a1aa;
+
+  --border-light: #d4d4d8;
+  --border-dark: #27272a;
+
+  --bg-page: var(--bg-page-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-subtle: var(--bg-subtle-light);
+  --text-primary: var(--text-primary-light);
+  --text-muted: var(--text-muted-light);
+  --border-subtle: var(--border-light);
+
+  --scrollbar-track: #f4f4f5;
+  --scrollbar-thumb: #71717a;
+
+  @media (prefers-color-scheme: dark) {
+    --accent: var(--accent-dark);
+    --bg-page: var(--bg-page-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-subtle: var(--bg-subtle-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-muted: var(--text-muted-dark);
+    --border-subtle: var(--border-dark);
+    --scrollbar-track: #18181b;
+    --scrollbar-thumb: #71717a;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border-subtle: light-dark(var(--border-light), var(--border-dark));
+    --scrollbar-track: light-dark(#e4e4e7, #18181b);
+    --scrollbar-thumb: light-dark(#6b7280, #71717a);
+  }
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Explicit user theme override via data-theme attribute on <html> */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans Mono CJK JP", monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Accessible focus indicators */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Selected tab underline using border for forced-colors compatibility */
+[role="tab"] {
+  position: relative;
+}
+
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.5rem;
+  inset-block-end: -1px;
+  border-block-end: 2px solid var(--accent);
+}
+
+@media (forced-colors: active) {
+  [role="tab"][aria-selected="true"]::after {
+    border-block-end-color: Highlight;
+  }
+}
+
+/* Range slider fallback when accent-color is unsupported */
+@supports not (accent-color: var(--accent)) {
+  input[type="range"] {
+    accent-color: auto;
+  }
+}
